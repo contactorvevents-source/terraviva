@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terra Viva — Turismo Activo, Deportivo y Regenerativo en Sevilla</title>
+
+  <!-- Google Fonts: Fraunces (editorial) + Plus Jakarta Sans (clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            olive: {
+              DEFAULT: '#2D4A36',
+              dark: '#1F3627',
+              light: '#3E654B',
+              soft: '#E7EFE9',
+            },
+            terracotta: {
+              DEFAULT: '#C86D44',
+              dark: '#A95530',
+              soft: '#F9ECE5',
+            },
+            cream: '#FAF7F2',
+            sand: '#EFE9DD',
+            honey: {
+              DEFAULT: '#D9A036',
+              soft: '#FBF3E1',
+            },
+            charcoal: '#1F2922',
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(45, 74, 54, 0.12)',
+            card: '0 4px 20px -2px rgba(31, 41, 34, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #1F2922;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle organic background grain pattern for hero and passport header */
+    .bg-organic-pattern {
+      background-image: radial-gradient(rgba(217, 160, 54, 0.15) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Custom stamp tilt for Comarcas passport */
+    .stamp-badge {
+      border-style: dashed;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .stamp-badge:hover {
+      transform: translateY(-2px) rotate(-1deg);
+    }
+
+    /* Smooth modal animation */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-modal {
+      animation: fadeSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Calendar event cell hover lift */
+    .calendar-event-day {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+    .calendar-event-day:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px -6px rgba(45, 74, 54, 0.25);
+    }
+
+    /* Hide scrollbar on horizontal filter pills on mobile while keeping scrollability */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-olive/20 selection:text-olive-dark">
+
+  <!-- =========================================================
+       TOP FIXED NAVIGATION BAR
+  ========================================================= -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-cream/95 backdrop-blur-md border-b border-olive/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-3">
+
+        <!-- Brand Logo -->
+        <button onclick="navigateToSection('inicio')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-olive flex items-center justify-center text-cream shadow-sm group-hover:bg-olive-light transition-colors">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22v-9" />
+              <path d="M12 13C12 7.5 16.5 4 21 4c0 5-3.5 9-9 9Z" />
+              <path d="M12 15c0-4.5-3.5-8-8-8 0 4.5 3.5 8 8 8Z" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif font-bold text-xl tracking-tight text-olive block leading-none">Terra Viva</span>
+            <span class="text-[11px] font-medium text-charcoal/60 tracking-wide uppercase">Sevilla · Km 0</span>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-charcoal/80">
+          <button onclick="navigateToSection('propuesta')" class="hover:text-olive transition-colors py-1">Propuesta</button>
+          <button onclick="navigateToSection('calendario')" class="hover:text-olive transition-colors py-1">Calendario de Experiencias</button>
+          <button onclick="navigateToSection('impacto')" class="hover:text-olive transition-colors py-1">Impacto</button>
+        </nav>
+
+        <!-- Right CTA: Pasaporte Terra Viva + Mobile Menu Toggle -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="openPassport()" id="nav-passport-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-olive text-cream text-sm font-semibold shadow-sm hover:bg-olive-dark transition-all active:scale-95">
+            <svg class="w-4 h-4 text-honey" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="3" width="16" height="18" rx="2" />
+              <circle cx="12" cy="10" r="3" />
+              <path d="M8 17h8" />
+            </svg>
+            <span class="hidden sm:inline">Pasaporte Terra Viva</span>
+            <span class="sm:hidden">Pasaporte</span>
+            <span id="nav-seed-badge" class="ml-0.5 px-2 py-0.5 text-xs font-bold rounded-full bg-honey text-charcoal">620</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button onclick="toggleMobileMenu()" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl text-olive hover:bg-sand transition-colors">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-olive/10 space-y-1">
+        <button onclick="navigateToSection('propuesta'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-sand">Propuesta</button>
+        <button onclick="navigateToSection('calendario'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-sand">Calendario de Experiencias</button>
+        <button onclick="navigateToSection('impacto'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-sand">Impacto</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN VIEW 1: LANDING PAGE + VISUAL MONTHLY CALENDAR
+  ========================================================= -->
+  <main id="view-landing" class="pt-16">
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="relative overflow-hidden bg-olive text-cream bg-organic-pattern">
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-honey/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-terracotta/20 blur-3xl"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-26 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+          <!-- Hero Text -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream/10 border border-cream/20 text-xs sm:text-sm font-medium text-honey-soft">
+              <span class="w-2 h-2 rounded-full bg-honey animate-pulse"></span>
+              100% Provincia de Sevilla · Un evento cada fin de semana
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.3rem] font-bold leading-[1.12] tracking-tight text-cream">
+              “No solo recorremos el paisaje: lo cultivamos, lo recolectamos y lo transformamos juntos”
+            </h1>
+
+            <p class="text-base sm:text-lg text-cream/85 leading-relaxed max-w-2xl">
+              Experiencias de turismo activo y regenerativo en los pueblos y comarcas de Sevilla. Cada fin de semana unimos <strong class="text-cream font-semibold">deporte consciente sin competición</strong>, <strong class="text-cream font-semibold">cosecha Km 0 junto a pequeños agricultores</strong> y <strong class="text-cream font-semibold">talleres artesanales gastronómicos</strong>.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+              <button onclick="navigateToSection('calendario')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-cream font-semibold text-sm sm:text-base shadow-lg transition-all active:scale-95">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <span>Explorar calendario</span>
+              </button>
+
+              <button onclick="openPassport()" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-cream/10 hover:bg-cream/20 border border-cream/30 text-cream font-semibold text-sm sm:text-base transition-all active:scale-95">
+                <svg class="w-5 h-5 text-honey" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="3" width="16" height="18" rx="2" />
+                  <circle cx="12" cy="10" r="3" />
+                  <path d="M8 17h8" />
+                </svg>
+                <span>Abrir mi Pasaporte Terra Viva</span>
+              </button>
+            </div>
+
+            <!-- Quick Trust Metrics -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-cream/15 max-w-lg">
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-honey">6</p>
+                <p class="text-xs text-cream/75 mt-0.5">Comarcas sevillanas</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-honey">3 Tiempos</p>
+                <p class="text-xs text-cream/75 mt-0.5">Deporte, campo y taller</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-honey">Km 0</p>
+                <p class="text-xs text-cream/75 mt-0.5">Sin intermediarios</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Visual Card (Next Weekend Highlight) -->
+          <div class="lg:col-span-5">
+            <div class="bg-cream text-charcoal rounded-3xl p-6 sm:p-7 shadow-2xl border border-sand relative">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full bg-terracotta-soft text-terracotta-dark text-xs font-bold uppercase tracking-wider">Próxima Jornada</span>
+                <span class="text-xs font-semibold text-olive bg-olive-soft px-3 py-1 rounded-full">+120 Semillas</span>
+              </div>
+
+              <!-- Custom SVG Scenic Illustration of Andalusian Olive Grove -->
+              <div class="w-full h-44 rounded-2xl bg-gradient-to-br from-olive-soft via-sand to-honey-soft mb-5 overflow-hidden relative flex items-end justify-center border border-olive/10">
+                <svg class="w-full h-full" viewBox="0 0 400 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="325" cy="44" r="24" fill="#D9A036" fill-opacity="0.35"/>
+                  <circle cx="325" cy="44" r="14" fill="#D9A036"/>
+                  <path d="M0 135 Q100 95 210 128 T400 118 L400 180 L0 180 Z" fill="#3E654B" fill-opacity="0.35"/>
+                  <path d="M0 150 Q140 110 270 142 T400 135 L400 180 L0 180 Z" fill="#2D4A36"/>
+                  <path d="M96 146 L96 112" stroke="#5C4033" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M96 122 L82 110 M96 120 L110 108" stroke="#5C4033" stroke-width="3.5" stroke-linecap="round"/>
+                  <ellipse cx="96" cy="96" rx="34" ry="22" fill="#2D4A36"/>
+                  <ellipse cx="82" cy="94" rx="18" ry="13" fill="#3E654B"/>
+                  <ellipse cx="112" cy="98" rx="16" ry="12" fill="#3E654B"/>
+                  <path d="M180 180 Q215 152 250 145 Q285 138 308 134" stroke="#FAF7F2" stroke-width="5" stroke-dasharray="6 6" stroke-linecap="round" opacity="0.7"/>
+                  <rect x="16" y="16" width="176" height="28" rx="14" fill="#FAF7F2" fill-opacity="0.94"/>
+                  <text x="28" y="34" fill="#2D4A36" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Aljarafe · Olivares / Espartinas</text>
+                </svg>
+              </div>
+
+              <p class="text-xs font-semibold text-terracotta uppercase tracking-wider">Sábado 5 de diciembre de 2026 · 09:00 – 13:30</p>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-charcoal mt-1 leading-snug">
+                Trail entre Olivares y Aliño Tradicional
+              </h2>
+              <p class="text-sm text-charcoal/75 mt-2 leading-relaxed">
+                Trail suave entre olivares centenarios, cosecha de aceituna y taller de aliño tradicional con agricultoras locales.
+              </p>
+
+              <div class="flex items-center justify-between mt-5 pt-4 border-t border-sand">
+                <div>
+                  <span class="text-xs text-charcoal/60 block">Jornada completa</span>
+                  <span class="font-serif text-2xl font-bold text-olive">48 €</span>
+                </div>
+                <button onclick="openEventModal(1)" class="px-5 py-2.5 rounded-full bg-olive hover:bg-olive-dark text-cream text-sm font-semibold transition-all active:scale-95">
+                  Ver detalle e inscribirme
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION: PROPUESTA — EL CIRCUITO CERRADO EN 3 TIEMPOS
+    ========================================================= -->
+    <section id="propuesta" class="py-16 sm:py-22 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Nuestra Propuesta de Valor</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-olive mt-2">
+            El Circuito Cerrado en 3 Tiempos
+          </h2>
+          <p class="text-charcoal/75 mt-3 text-base sm:text-lg leading-relaxed">
+            Cada fin de semana vivimos una experiencia completa que une deporte sin presión competitiva, pequeños productores de Sevilla y el saber hacer de las mujeres rurales anfitrionas.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-7">
+          <!-- Tiempo 1 -->
+          <div class="bg-white rounded-3xl p-7 border border-sand shadow-card flex flex-col">
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-olive-soft text-olive flex items-center justify-center">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="13" cy="4" r="2" />
+                  <path d="m7 21 3-6 2 2 3-5" />
+                  <path d="M5 12h4l2-3 4 2 3-2" />
+                </svg>
+              </div>
+              <span class="font-serif text-3xl font-bold text-sand">01</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-olive mb-2.5">Actividad Física Consciente</h3>
+            <p class="text-sm text-charcoal/75 leading-relaxed flex-1">
+              Trail suave, senderismo interpretativo, bicicleta gravel, marcha nórdica o yoga en naturaleza por caminos sevillanos. Adaptado a todos los niveles y edades.
+            </p>
+            <div class="mt-5 pt-4 border-t border-sand text-xs font-semibold text-olive flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-olive"></span> Inclusiva · Guías titulados/as
+            </div>
+          </div>
+
+          <!-- Tiempo 2 -->
+          <div class="bg-white rounded-3xl p-7 border border-sand shadow-card flex flex-col">
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-terracotta-soft text-terracotta flex items-center justify-center">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                </svg>
+              </div>
+              <span class="font-serif text-3xl font-bold text-sand">02</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-olive mb-2.5">Inmersión y Cosecha con Trazabilidad Humana</h3>
+            <p class="text-sm text-charcoal/75 leading-relaxed flex-1">
+              Entramos en pequeñas explotaciones locales junto a agricultores, ganaderos y apicultoras para recolectar o plantar materia prima de temporada sin intermediarios.
+            </p>
+            <div class="mt-5 pt-4 border-t border-sand text-xs font-semibold text-terracotta flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-terracotta"></span> Producto Km 0 · Trato directo
+            </div>
+          </div>
+
+          <!-- Tiempo 3 -->
+          <div class="bg-white rounded-3xl p-7 border border-sand shadow-card flex flex-col">
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-honey-soft text-honey flex items-center justify-center">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z" />
+                  <line x1="6" y1="17" x2="18" y2="17" />
+                </svg>
+              </div>
+              <span class="font-serif text-3xl font-bold text-sand">03</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-olive mb-2.5">Artesanía Gastronómica Participativa</h3>
+            <p class="text-sm text-charcoal/75 leading-relaxed flex-1">
+              Transformamos la cosecha en pan en horno de leña, queso fresco, mermelada o conservas guiados por mujeres rurales anfitrionas, visibilizando su papel clave en el campo.
+            </p>
+            <div class="mt-5 pt-4 border-t border-sand text-xs font-semibold text-olive flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-honey"></span> Protagonismo de mujeres rurales
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION: CALENDARIO MENSUAL VISUAL DE EXPERIENCIAS (SEVILLA)
+    ========================================================= -->
+    <section id="calendario" class="py-16 sm:py-24 bg-sand/65 border-y border-olive/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Agenda Mensual · 100% Provincia de Sevilla</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-olive mt-2">
+              Calendario de Experiencias
+            </h2>
+            <p class="text-charcoal/75 mt-2.5 text-base leading-relaxed">
+              Pulsa en cualquier <strong>día destacado en color</strong> para consultar los 3 Tiempos de la jornada, su propósito social y medioambiental e inscribirte al instante.
+            </p>
+          </div>
+
+          <!-- Month Tabs + Prev/Next Controls -->
+          <div class="flex flex-wrap items-center gap-2.5 bg-white p-1.5 rounded-2xl border border-olive/15 shadow-sm self-start lg:self-auto">
+            <button onclick="changeMonth(-1)" id="btn-prev-month" aria-label="Mes anterior" class="p-2 rounded-xl text-olive hover:bg-sand disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+
+            <button onclick="selectMonth(0)" id="tab-month-0" class="px-4 py-2 rounded-xl text-sm font-bold transition-all">
+              Diciembre 2026
+            </button>
+            <button onclick="selectMonth(1)" id="tab-month-1" class="px-4 py-2 rounded-xl text-sm font-bold transition-all">
+              Enero 2027
+            </button>
+
+            <button onclick="changeMonth(1)" id="btn-next-month" aria-label="Mes siguiente" class="p-2 rounded-xl text-olive hover:bg-sand disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters & Legend Bar -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card border border-olive/10 mb-6 space-y-4">
+          <!-- Legend Row -->
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-sand">
+            <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-medium text-charcoal/85">
+              <div class="flex items-center gap-2">
+                <span class="w-4 h-4 rounded-md bg-olive border-2 border-olive-dark inline-block shadow-sm"></span>
+                <span>Día con experiencia Terra Viva</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-4 h-4 rounded-md bg-terracotta border-2 border-terracotta-dark inline-block shadow-sm"></span>
+                <span>Reservado por ti</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-4 h-4 rounded-md bg-cream border border-sand inline-block"></span>
+                <span>Sin actividad</span>
+              </div>
+            </div>
+
+            <button onclick="resetFilters()" id="btn-reset-filters" class="hidden text-xs font-bold text-terracotta hover:underline">
+              Limpiar filtros activos
+            </button>
+          </div>
+
+          <!-- Quick Filters: Comarca & Sport Modality -->
+          <div class="grid lg:grid-cols-12 gap-4 items-start">
+            <div class="lg:col-span-7">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal/55 mb-2">Resaltar por Comarca de Sevilla</p>
+              <div id="comarca-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+            </div>
+            <div class="lg:col-span-5">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal/55 mb-2">Resaltar por Modalidad Deportiva</p>
+              <div id="modality-filters" class="flex flex-wrap items-center gap-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VISUAL MONTHLY CALENDAR CONTAINER -->
+        <div class="bg-white rounded-3xl shadow-soft border border-olive/15 overflow-hidden">
+          <!-- Calendar Month Title Bar -->
+          <div class="bg-olive text-cream px-5 sm:px-7 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <h3 id="calendar-month-heading" class="font-serif text-xl sm:text-2xl font-bold tracking-tight">Diciembre 2026</h3>
+              <span id="calendar-month-count" class="px-3 py-0.5 rounded-full bg-cream/15 text-honey text-xs font-bold">4 fines de semana</span>
+            </div>
+            <span class="hidden sm:inline-flex items-center gap-1.5 text-xs text-cream/80 font-medium">
+              <svg class="w-4 h-4 text-honey" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" />
+              </svg>
+              Haz clic en un día con color para ver detalles e inscribirte
+            </span>
+          </div>
+
+          <!-- Weekday Headers (Lunes a Domingo) -->
+          <div class="grid grid-cols-7 bg-sand/70 border-b border-olive/10 text-center">
+            <div class="py-3 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-charcoal/70">Lun</div>
+            <div class="py-3 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-charcoal/70">Mar</div>
+            <div class="py-3 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-charcoal/70">Mié</div>
+            <div class="py-3 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-charcoal/70">Jue</div>
+            <div class="py-3 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-charcoal/70">Vie</div>
+            <div class="py-3 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-olive bg-olive-soft/60">Sáb</div>
+            <div class="py-3 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-olive bg-olive-soft/60">Dom</div>
+          </div>
+
+          <!-- Calendar Days Grid (Rendered Dynamically) -->
+          <div id="calendar-grid" class="grid grid-cols-7 bg-sand/40 gap-[1px]">
+            <!-- Cells injected by JS -->
+          </div>
+        </div>
+
+        <!-- Mobile-friendly Month Events Strip (Quick Tap Summary below Calendar) -->
+        <div class="mt-6">
+          <div class="flex items-center justify-between mb-3">
+            <p class="text-xs font-bold uppercase tracking-wider text-charcoal/60">
+              Resumen rápido de <span id="strip-month-label" class="text-olive">Diciembre 2026</span>
+            </p>
+            <span class="text-xs text-charcoal/60">Pulsa para abrir ficha e inscripción</span>
+          </div>
+          <div id="month-events-strip" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION: IMPACTO Y VALORES DIFERENCIALES
+    ========================================================= -->
+    <section id="impacto" class="py-16 sm:py-24 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Impacto Real en Sevilla</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-olive mt-2">
+            Deporte con propósito, arraigo e igualdad
+          </h2>
+          <p class="text-charcoal/75 mt-3 text-base sm:text-lg leading-relaxed">
+            Cada fin de semana generamos economía directa para pequeños agricultores sevillanos, visibilizamos el liderazgo de las mujeres rurales y regeneramos el entorno natural.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white rounded-3xl p-6 border border-sand shadow-card">
+            <div class="w-11 h-11 rounded-2xl bg-olive-soft text-olive flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-olive mb-2">100% Provincia de Sevilla</h3>
+            <p class="text-sm text-charcoal/75 leading-relaxed">
+              Aljarafe, Vega del Guadalquivir, Sierra Norte, Campiña, Guadiamar y Doñana sevillano. Rutas cercanas con baja huella de transporte.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 border border-sand shadow-card">
+            <div class="w-11 h-11 rounded-2xl bg-terracotta-soft text-terracotta flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-olive mb-2">Mujeres Rurales Protagonistas</h3>
+            <p class="text-sm text-charcoal/75 leading-relaxed">
+              Guías deportivas, agricultoras, apicultoras y maestras queseras lideran los talleres, con horarios conciliadores de media jornada.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 border border-sand shadow-card">
+            <div class="w-11 h-11 rounded-2xl bg-honey-soft text-honey flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5" /><path d="M11 19h8.2a1.8 1.8 0 0 0 1.55-.89 1.78 1.78 0 0 0 0-1.77L16.8 9.5" /><path d="m14 4.5-1.2-2.1a1.8 1.8 0 0 0-3.1 0L8.5 4.5" /><path d="m14 16-3 3 3 3" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-olive mb-2">Desperdicio Cero</h3>
+            <p class="text-sm text-charcoal/75 leading-relaxed">
+              Menaje reutilizable en todos los talleres gastronómicos, señalética biodegradable y guías digitales offline sin papel.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 border border-sand shadow-card">
+            <div class="w-11 h-11 rounded-2xl bg-olive-soft text-olive flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-olive mb-2">Economía Directa Km 0</h3>
+            <p class="text-sm text-charcoal/75 leading-relaxed">
+              El pequeño productor recibe visibilidad, público fiel y venta directa de sus productos ecológicos durante y después de la jornada.
+            </p>
+          </div>
+        </div>
+
+        <!-- Banner CTA to Pasaporte -->
+        <div class="mt-14 bg-olive rounded-3xl p-8 sm:p-10 text-cream flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 bg-organic-pattern">
+          <div class="max-w-2xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-honey text-charcoal text-xs font-bold uppercase tracking-wider mb-3">Comunidad Gamificada · Demo Directa</span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold">Desbloquea los 6 sellos de Sevilla en tu Pasaporte Terra Viva</h3>
+            <p class="text-cream/85 text-sm sm:text-base mt-2 leading-relaxed">
+              Acumula Semillas Digitales con cada jornada, haz crecer tu olivo centenario adoptado y canjea recompensas Km 0. Entra directamente a la vista personalizada de Clara Martínez sin contraseña.
+            </p>
+          </div>
+          <button onclick="openPassport()" class="shrink-0 inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-honey hover:bg-amber-400 text-charcoal font-bold text-sm sm:text-base shadow-lg transition-all active:scale-95">
+            <span>Abrir mi Pasaporte Terra Viva</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MAIN VIEW 2: PASAPORTE TERRA VIVA (DEMO DASHBOARD - NO LOGIN)
+  ========================================================= -->
+  <section id="view-passport" class="hidden pt-20 pb-20 min-h-screen bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Top Demo Notice & Back Button -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+        <button onclick="navigateToSection('calendario')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-olive/15 text-sm font-semibold text-olive hover:bg-olive hover:text-cream transition-colors self-start shadow-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+          <span>Volver al Calendario de Experiencias</span>
+        </button>
+
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-honey-soft border border-honey/40 text-xs font-semibold text-charcoal self-start sm:self-auto">
+          <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+          Espacio Personalizado (Demo sin correo ni contraseña)
+        </div>
+      </div>
+
+      <!-- Profile Hero Banner -->
+      <div class="bg-olive text-cream rounded-3xl p-6 sm:p-8 shadow-soft bg-organic-pattern mb-8">
+        <div class="grid lg:grid-cols-12 gap-6 items-center">
+          <!-- User Info -->
+          <div class="lg:col-span-7 flex flex-col sm:flex-row sm:items-center gap-5">
+            <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-honey to-terracotta flex items-center justify-center font-serif text-3xl font-bold text-cream shadow-md shrink-0 border-2 border-cream/30">
+              CM
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 class="font-serif text-2xl sm:text-3xl font-bold text-cream">Clara Martínez</h1>
+                <span id="passport-level-badge" class="px-3 py-1 rounded-full bg-honey text-charcoal text-xs font-bold">
+                  Sembradora Activa · Nivel 3
+                </span>
+              </div>
+              <p class="text-sm text-cream/80 mt-1">Sevilla · Miembro activa · Pasaporte #TV-2026-041</p>
+
+              <!-- Level Progress Bar -->
+              <div class="mt-4 max-w-md">
+                <div class="flex items-center justify-between text-xs font-medium text-cream/85 mb-1.5">
+                  <span id="progress-label-left">Siguiente nivel: Guardiana del Territorio</span>
+                  <span id="progress-label-right" class="font-bold text-honey">620 / 800 semillas</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-cream/15 overflow-hidden p-0.5">
+                  <div id="passport-progress-bar" class="h-full rounded-full bg-gradient-to-r from-honey to-terracotta transition-all duration-500" style="width: 77.5%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Seed Balance Box -->
+          <div class="lg:col-span-5 flex sm:justify-end">
+            <div class="w-full sm:w-auto bg-cream/10 backdrop-blur-sm border border-cream/20 rounded-2xl p-5 flex items-center justify-between sm:justify-start gap-6">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-cream/75">Saldo disponible</p>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span id="passport-seeds-count" class="font-serif text-4xl sm:text-5xl font-bold text-honey">620</span>
+                  <span class="text-sm font-semibold text-cream">Semillas</span>
+                </div>
+                <p class="text-[11px] text-cream/70 mt-1">Suma más reservando en el calendario</p>
+              </div>
+              <div class="w-14 h-14 rounded-2xl bg-honey/20 flex items-center justify-center text-honey shrink-0">
+                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22v-9" />
+                  <path d="M12 13C12 7.5 16.5 4 21 4c0 5-3.5 9-9 9Z" />
+                  <path d="M12 15c0-4.5-3.5-8-8-8 0 4.5 3.5 8 8 8Z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Personal Impact KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8">
+        <div class="bg-white rounded-2xl p-5 border border-sand shadow-card">
+          <p class="text-xs font-semibold text-charcoal/60 uppercase tracking-wide">Experiencias vividas</p>
+          <p id="kpi-routes" class="font-serif text-3xl font-bold text-olive mt-1">5</p>
+          <p class="text-xs text-olive-light font-medium mt-1">100% provincia de Sevilla</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-sand shadow-card">
+          <p class="text-xs font-semibold text-charcoal/60 uppercase tracking-wide">Km recorridos</p>
+          <p id="kpi-km" class="font-serif text-3xl font-bold text-olive mt-1">43 km</p>
+          <p class="text-xs text-charcoal/60 mt-1">Senderos y vías verdes</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-sand shadow-card">
+          <p class="text-xs font-semibold text-charcoal/60 uppercase tracking-wide">Productores apoyados</p>
+          <p id="kpi-producers" class="font-serif text-3xl font-bold text-terracotta mt-1">5 fincas</p>
+          <p class="text-xs text-charcoal/60 mt-1">Economía directa Km 0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-sand shadow-card">
+          <p class="text-xs font-semibold text-charcoal/60 uppercase tracking-wide">CO₂ regenerado</p>
+          <p id="kpi-co2" class="font-serif text-3xl font-bold text-olive mt-1">36,0 kg</p>
+          <p class="text-xs text-charcoal/60 mt-1">Huella positiva acumulada</p>
+        </div>
+      </div>
+
+      <!-- Active Winter Challenge Banner -->
+      <div class="bg-gradient-to-r from-terracotta-soft via-honey-soft to-cream rounded-3xl p-5 sm:p-6 border border-terracotta/20 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-terracotta text-cream flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Reto Activo de Invierno</span>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-charcoal">
+              Desbloquea 1 nueva comarca sevillana en el calendario → +100 Semillas extra
+            </h2>
+            <p id="challenge-subtitle" class="text-xs sm:text-sm text-charcoal/75 mt-0.5">
+              Tienes pendientes <strong>Guadiamar</strong> (2 ene) y <strong>Doñana Sevillano</strong> (16 ene). ¡Inscríbete para completar el reto!
+            </p>
+          </div>
+        </div>
+        <div class="w-full md:w-56 shrink-0">
+          <div class="flex justify-between text-xs font-bold text-charcoal mb-1">
+            <span>Progreso del reto</span>
+            <span id="challenge-fraction">0 / 1</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-white border border-terracotta/20 overflow-hidden">
+            <div id="challenge-bar" class="h-full bg-terracotta rounded-full transition-all duration-500" style="width: 15%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main 2-Column Passport Grid: Comarca Stamps + Adopted Olive Tree -->
+      <div class="grid lg:grid-cols-12 gap-7 mb-8">
+
+        <!-- Left (7 cols): Sellos Comarcales de Sevilla -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-7 border border-sand shadow-card">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <h2 class="font-serif text-2xl font-bold text-olive">Sellos Comarcales de Sevilla</h2>
+              <p class="text-sm text-charcoal/70 mt-0.5">Completa las 6 comarcas para conseguir la insignia Guardiana de Sevilla.</p>
+            </div>
+            <span id="stamps-counter" class="px-3 py-1 rounded-full bg-olive-soft text-olive text-xs font-bold">4 / 6</span>
+          </div>
+
+          <div id="stamps-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- Right (5 cols): Tu Olivo Centenario Adoptado -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-7 border border-sand shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-olive bg-olive-soft px-3 py-1 rounded-full">Cazalla · Sierra Norte</span>
+              <span id="olive-phase-badge" class="text-xs font-bold text-terracotta">Fase 4 de 5</span>
+            </div>
+            <h2 class="font-serif text-2xl font-bold text-olive">Tu Olivo Centenario Adoptado</h2>
+            <p id="olive-phase-title" class="text-sm font-semibold text-terracotta mt-1">Estado actual: Fruto en Maduración</p>
+
+            <!-- Dynamic Olive Tree SVG Visualization -->
+            <div class="my-5 rounded-2xl bg-gradient-to-b from-cream to-sand/80 border border-sand p-4 flex flex-col items-center justify-center">
+              <svg class="w-44 h-36" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="100" cy="144" rx="70" ry="10" fill="#2D4A36" fill-opacity="0.14"/>
+                <path d="M100 144 C98 122 92 112 95 92 C98 78 104 82 106 94 C109 112 104 124 103 144 Z" fill="#6B4F3B"/>
+                <path d="M98 96 L75 76 M103 94 L126 74" stroke="#6B4F3B" stroke-width="5" stroke-linecap="round"/>
+                <ellipse cx="100" cy="64" rx="54" ry="34" fill="#2D4A36"/>
+                <ellipse cx="72" cy="68" rx="28" ry="22" fill="#3E654B"/>
+                <ellipse cx="128" cy="68" rx="28" ry="22" fill="#3E654B"/>
+                <ellipse cx="100" cy="48" rx="34" ry="22" fill="#4B785A"/>
+                <!-- Olives / Blossoms dynamically enhanced -->
+                <circle cx="76" cy="58" r="4.5" fill="#D9A036"/>
+                <circle cx="102" cy="44" r="4.5" fill="#D9A036"/>
+                <circle cx="126" cy="62" r="4.5" fill="#D9A036"/>
+                <circle cx="88" cy="76" r="4" fill="#D9A036"/>
+                <circle cx="116" cy="48" r="4" fill="#FAF7F2"/>
+                <circle cx="64" cy="72" r="4" fill="#D9A036"/>
+                <rect x="64" y="128" width="72" height="16" rx="4" fill="#FAF7F2" stroke="#C86D44" stroke-width="1.5"/>
+                <text x="100" y="139" text-anchor="middle" fill="#1F2922" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="700">Olivo de Clara</text>
+              </svg>
+
+              <div class="w-full grid grid-cols-5 gap-1.5 mt-3" id="olive-steps"></div>
+            </div>
+
+            <p id="olive-status-text" class="text-sm text-charcoal/80 leading-relaxed"></p>
+          </div>
+
+          <button onclick="scrollToRewards()" class="mt-5 w-full py-2.5 rounded-xl bg-olive-soft hover:bg-olive text-olive hover:text-cream text-sm font-semibold transition-colors">
+            Ir al catálogo de recompensas
+          </button>
+        </div>
+      </div>
+
+      <!-- Badges & Achievements -->
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-sand shadow-card mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-olive">Insignias y Logros Desbloqueados</h2>
+            <p class="text-sm text-charcoal/70 mt-0.5">Reconocimientos por tu compromiso con el campo y las mujeres rurales de Sevilla.</p>
+          </div>
+          <span class="text-xs font-bold text-olive bg-olive-soft px-3 py-1 rounded-full self-start sm:self-auto">6 Insignias Activas</span>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4" id="badges-grid"></div>
+      </div>
+
+      <!-- Interactive Reward Redemption Section -->
+      <div id="rewards-section" class="bg-white rounded-3xl p-6 sm:p-7 border border-sand shadow-card mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Canje en Tiempo Real</span>
+            <h2 class="font-serif text-2xl font-bold text-olive mt-0.5">Catálogo de Recompensas</h2>
+            <p class="text-sm text-charcoal/70 mt-0.5">Canjea tus Semillas Digitales al instante y obtén tu código demo para la próxima experiencia.</p>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-honey-soft border border-honey/40 text-sm font-bold text-charcoal self-start sm:self-auto">
+            Saldo actual: <span id="rewards-seeds-inline" class="text-olive">620</span> semillas
+          </div>
+        </div>
+
+        <div id="rewards-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+        <!-- Redeemed Coupons History -->
+        <div id="redeemed-coupons-box" class="hidden mt-6 pt-6 border-t border-sand">
+          <h3 class="font-serif text-lg font-bold text-olive mb-3">Tus cupones canjeados en esta sesión</h3>
+          <div id="redeemed-coupons-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- History of Participated Activities & New Demo Bookings -->
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-sand shadow-card">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-olive">Historial de Actividades y Reservas</h2>
+            <p class="text-sm text-charcoal/70 mt-0.5">Tus 5 jornadas previas en la provincia de Sevilla y las nuevas reservas realizadas desde el calendario.</p>
+          </div>
+          <button onclick="navigateToSection('calendario')" class="px-4 py-2 rounded-full bg-terracotta hover:bg-terracotta-dark text-cream text-xs sm:text-sm font-semibold transition-colors self-start sm:self-auto">
+            + Reservar en el calendario
+          </button>
+        </div>
+
+        <!-- Newly Booked Events (Demo) -->
+        <div id="demo-bookings-wrapper" class="hidden mb-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-terracotta mb-3">Nuevas reservas desde el calendario (Demo)</p>
+          <div id="demo-bookings-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Past Completed Events -->
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-charcoal/55 mb-3">Experiencias completadas (5)</p>
+          <div id="past-history-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================= -->
+  <footer class="bg-olive-dark text-cream/85 py-12 border-t border-olive/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-serif font-bold text-xl text-cream">Terra Viva</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-cream/10 text-honey">terraviva.website</span>
+        </div>
+        <p class="text-sm text-cream/70 mt-2 max-w-md">
+          Turismo activo, deporte consciente y desarrollo rural sostenible 100% en la provincia de Sevilla.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-5 text-sm font-medium">
+        <button onclick="navigateToSection('propuesta')" class="hover:text-honey transition-colors">Propuesta</button>
+        <button onclick="navigateToSection('calendario')" class="hover:text-honey transition-colors">Calendario de Experiencias</button>
+        <button onclick="navigateToSection('impacto')" class="hover:text-honey transition-colors">Impacto</button>
+        <button onclick="openPassport()" class="text-honey hover:underline">Pasaporte Terra Viva</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       EVENT DETAIL, PURPOSE & REGISTRATION MODAL
+  ========================================================= -->
+  <div id="event-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-charcoal/60 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="bg-cream w-full max-w-3xl max-h-[92vh] rounded-3xl shadow-2xl border border-sand overflow-hidden flex flex-col animate-modal">
+
+      <!-- Modal Header -->
+      <div class="bg-olive text-cream px-6 py-5 flex items-start justify-between gap-4 shrink-0">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold mb-1.5">
+            <span id="modal-date" class="px-2.5 py-0.5 rounded-full bg-cream/15 text-cream"></span>
+            <span id="modal-comarca" class="px-2.5 py-0.5 rounded-full bg-terracotta text-cream"></span>
+            <span id="modal-seeds" class="px-2.5 py-0.5 rounded-full bg-honey text-charcoal font-bold"></span>
+          </div>
+          <h3 id="modal-title" class="font-serif text-xl sm:text-2xl font-bold leading-snug"></h3>
+          <p id="modal-location" class="text-xs sm:text-sm text-cream/80 mt-1"></p>
+        </div>
+        <button onclick="closeEventModal()" aria-label="Cerrar ventana" class="p-2 rounded-xl bg-cream/10 hover:bg-cream/20 text-cream transition-colors shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="p-6 overflow-y-auto space-y-5">
+        <!-- Quick Metadata Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-white rounded-2xl p-3 border border-sand">
+            <p class="text-[11px] font-semibold text-charcoal/55 uppercase">Horario</p>
+            <p id="modal-schedule" class="text-sm font-bold text-olive mt-0.5"></p>
+          </div>
+          <div class="bg-white rounded-2xl p-3 border border-sand">
+            <p class="text-[11px] font-semibold text-charcoal/55 uppercase">Nivel adaptado</p>
+            <p id="modal-level" class="text-sm font-bold text-olive mt-0.5"></p>
+          </div>
+          <div class="bg-white rounded-2xl p-3 border border-sand">
+            <p class="text-[11px] font-semibold text-charcoal/55 uppercase">Plazas libres</p>
+            <p id="modal-spots" class="text-sm font-bold text-terracotta mt-0.5"></p>
+          </div>
+          <div class="bg-white rounded-2xl p-3 border border-sand">
+            <p class="text-[11px] font-semibold text-charcoal/55 uppercase">Anfitriones/as</p>
+            <p id="modal-hosts" class="text-xs font-bold text-charcoal mt-0.5 leading-snug"></p>
+          </div>
+        </div>
+
+        <!-- 3 Tiempos Breakdown -->
+        <div>
+          <h4 class="font-serif text-lg font-bold text-olive mb-3">Los 3 Tiempos de esta Experiencia</h4>
+          <div class="space-y-3">
+            <div class="bg-white rounded-2xl p-4 border border-sand flex gap-3.5 items-start">
+              <span class="w-7 h-7 rounded-full bg-olive-soft text-olive font-serif font-bold text-sm flex items-center justify-center shrink-0">1</span>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-olive">Actividad Física Consciente</p>
+                <p id="modal-step1" class="text-sm text-charcoal/85 mt-0.5 leading-relaxed"></p>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-sand flex gap-3.5 items-start">
+              <span class="w-7 h-7 rounded-full bg-terracotta-soft text-terracotta font-serif font-bold text-sm flex items-center justify-center shrink-0">2</span>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-terracotta">Inmersión Agrícola Km 0</p>
+                <p id="modal-step2" class="text-sm text-charcoal/85 mt-0.5 leading-relaxed"></p>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-sand flex gap-3.5 items-start">
+              <span class="w-7 h-7 rounded-full bg-honey-soft text-amber-800 font-serif font-bold text-sm flex items-center justify-center shrink-0">3</span>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-amber-700">Taller Artesanal Participativo</p>
+                <p id="modal-step3" class="text-sm text-charcoal/85 mt-0.5 leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Purpose & Impact Highlight Box -->
+        <div class="bg-olive-soft/75 rounded-2xl p-5 border border-olive/20">
+          <div class="flex items-center gap-2 mb-2">
+            <svg class="w-5 h-5 text-olive shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22v-9" />
+              <path d="M12 13C12 7.5 16.5 4 21 4c0 5-3.5 9-9 9Z" />
+              <path d="M12 15c0-4.5-3.5-8-8-8 0 4.5 3.5 8 8 8Z" />
+            </svg>
+            <h4 class="font-serif text-base font-bold text-olive">Propósito e Impacto</h4>
+          </div>
+          <p id="modal-purpose" class="text-sm text-charcoal/85 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- Modal Footer / Spots Selector (1-4) + Registration CTA -->
+      <div class="px-6 py-4 bg-white border-t border-sand flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center justify-between sm:justify-start gap-5">
+          <div>
+            <span class="text-[11px] text-charcoal/60 block">Total estimado</span>
+            <span id="modal-total-price" class="font-serif text-2xl font-bold text-olive">48 €</span>
+          </div>
+
+          <!-- Spots Selector 1-4 -->
+          <div id="modal-qty-wrapper" class="flex items-center gap-2 bg-cream border border-sand rounded-xl px-2.5 py-1.5">
+            <span class="text-xs font-semibold text-charcoal/70 mr-1">Plazas:</span>
+            <button onclick="changeModalQty(-1)" type="button" class="w-7 h-7 rounded-lg bg-white border border-sand text-olive font-bold hover:bg-olive hover:text-cream transition-colors">-</button>
+            <span id="modal-qty-value" class="w-5 text-center text-sm font-bold text-charcoal">1</span>
+            <button onclick="changeModalQty(1)" type="button" class="w-7 h-7 rounded-lg bg-white border border-sand text-olive font-bold hover:bg-olive hover:text-cream transition-colors">+</button>
+          </div>
+        </div>
+
+        <button id="modal-book-btn" onclick="bookCurrentEvent()" class="w-full sm:w-auto px-6 py-3 rounded-full bg-terracotta hover:bg-terracotta-dark text-cream font-semibold text-sm shadow-md transition-all active:scale-95">
+          Inscribirme a esta experiencia
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION CONTAINER (NO alert() USED)
+  ========================================================= -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
+
+  <!-- =========================================================
+       APPLICATION JAVASCRIPT
+  ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. MONTHS CONFIGURATION (MATHEMATICALLY EXACT)
+    // Dec 2026: 31 days, starts Tuesday (offset 1 in Mon-Sun grid)
+    // Jan 2027: 31 days, starts Friday  (offset 4 in Mon-Sun grid)
+    // ---------------------------------------------------------
+    const MONTHS_CONFIG = [
+      { year: 2026, month: 11, name: 'Diciembre 2026', shortName: 'Dic', daysCount: 31, startOffset: 1 },
+      { year: 2027, month: 0,  name: 'Enero 2027',     shortName: 'Ene', daysCount: 31, startOffset: 4 }
+    ];
+
+    // ---------------------------------------------------------
+    // 2. DATA: 8 CONSECUTIVE WEEKEND EVENTS (100% SEVILLA)
+    // ---------------------------------------------------------
+    const EVENTS_DATA = [
+      {
+        id: 1,
+        year: 2026,
+        month: 11,
+        day: 5,
+        dateLabel: 'Sábado 5 dic 2026',
+        schedule: '09:00 – 13:30',
+        municipality: 'Olivares / Espartinas',
+        shortPlace: 'Olivares',
+        comarca: 'Aljarafe',
+        modality: 'Running/Trail',
+        icon: 'trail',
+        title: 'Trail entre Olivares y Aliño Tradicional',
+        shortTitle: 'Trail + Aceituna',
+        step1: 'Trail suave de 8 km entre olivares centenarios del Aljarafe, con paradas interpretativas y ritmo adaptado sin presión competitiva.',
+        step2: 'Cosecha manual de aceituna a ordeño en una finca familiar de Olivares, conociendo la campaña olivarera y el cultivo sostenible de secano.',
+        step3: 'Taller de aliño tradicional sevillano con hierbas aromáticas locales y cata de aceite de oliva virgen extra guiado por agricultoras locales.',
+        purpose: 'Protege el olivar tradicional del Aljarafe frente al abandono periurbano, genera ingresos directos sin intermediarios para una explotación familiar y visibiliza el papel clave de las agricultoras en la cultura olivarera.',
+        level: 'Suave / Iniciación',
+        spots: 10,
+        km: 8,
+        co2: 6.2,
+        price: 48,
+        seeds: 120,
+        hosts: 'Elena Ruiz (Guía) · Agricultoras de Olivares'
+      },
+      {
+        id: 2,
+        year: 2026,
+        month: 11,
+        day: 13,
+        dateLabel: 'Domingo 13 dic 2026',
+        schedule: '09:30 – 14:00',
+        municipality: 'Lora del Río / Brenes',
+        shortPlace: 'Lora del Río',
+        comarca: 'Vega del Guadalquivir',
+        modality: 'Running/Trail',
+        icon: 'run',
+        title: 'Running por la Vega y Mermelada de Naranja',
+        shortTitle: 'Vega + Naranjas',
+        step1: 'Running suave o caminata activa (dos grupos) de 7 km por caminos llanos junto a los naranjales de la Vega del Guadalquivir.',
+        step2: 'Recolección directa del árbol de naranjas ecológicas dulces y amargas junto a pequeños productores citrícolas de la comarca.',
+        step3: 'Elaboración artesanal de mermelada natural de naranja en cocina rural con tarros reutilizables para llevar a casa.',
+        purpose: 'Defiende precios justos para el pequeño agricultor citrícola de la Vega del Guadalquivir, evita el desperdicio alimentario aprovechando fruta de temporada Km 0 y fomenta hábitos saludables al aire libre.',
+        level: 'Todos los niveles',
+        spots: 12,
+        km: 7,
+        co2: 5.8,
+        price: 45,
+        seeds: 110,
+        hosts: 'Marta Vega (Monitora) · Huerta Ecológica La Vega'
+      },
+      {
+        id: 3,
+        year: 2026,
+        month: 11,
+        day: 19,
+        dateLabel: 'Sábado 19 dic 2026',
+        schedule: '09:00 – 14:00',
+        municipality: 'Cazalla de la Sierra',
+        shortPlace: 'Cazalla',
+        comarca: 'Sierra Norte',
+        modality: 'Senderismo/Marcha',
+        icon: 'hike',
+        title: 'Dehesa Serrana y Queso Fresco Artesanal',
+        shortTitle: 'Dehesa + Queso',
+        step1: 'Senderismo interpretativo de 9 km entre encinas y alcornoques por el Parque Natural Sierra Norte de Sevilla.',
+        step2: 'Visita a explotación ganadera extensiva caprina de raza autóctona, descubriendo cómo el pastoreo previene incendios y regenera el suelo.',
+        step3: 'Taller práctico de cuajado y moldeado de queso fresco artesanal de cabra impartido por maestras queseras locales.',
+        purpose: 'Impulsa el relevo generacional y el liderazgo de mujeres maestras queseras en la Sierra Norte, fijando población rural y conservando la dehesa sevillana como ecosistema clave frente al cambio climático.',
+        level: 'Moderado',
+        spots: 8,
+        km: 9,
+        co2: 7.5,
+        price: 55,
+        seeds: 140,
+        hosts: 'Sara León (Guía) · Maestras Queseras de Cazalla'
+      },
+      {
+        id: 4,
+        year: 2026,
+        month: 11,
+        day: 27,
+        dateLabel: 'Domingo 27 dic 2026',
+        schedule: '09:30 – 14:00',
+        municipality: 'Carmona',
+        shortPlace: 'Carmona',
+        comarca: 'Campiña',
+        modality: 'Bicicleta',
+        icon: 'bike',
+        title: 'Gravel en la Campiña y Dulces Navideños Km 0',
+        shortTitle: 'Bici + Miel y Dulces',
+        step1: 'Ruta en bicicleta o gravel suave de 18 km por pistas panorámicas de la Campiña Sevillana con vistas a la Vega de Carmona.',
+        step2: 'Recolección guiada de hierbas aromáticas silvestres y acercamiento a la producción de miel pura de la comarca.',
+        step3: 'Taller participativo de conservas aromáticas y dulces navideños Km 0 elaborados con ingredientes ecológicos locales.',
+        purpose: 'Promueve la movilidad ciclista sostenible y rescata recetas navideñas tradicionales de Carmona frente al consumo industrial, generando ingresos complementarios directos para pequeños productores de la Campiña.',
+        level: 'Fácil / Medio',
+        spots: 9,
+        km: 18,
+        co2: 8.8,
+        price: 50,
+        seeds: 130,
+        hosts: 'Lucía Serrano (Guía bici) · Obrador Rural Carmona'
+      },
+      {
+        id: 5,
+        year: 2027,
+        month: 0,
+        day: 2,
+        dateLabel: 'Sábado 2 ene 2027',
+        schedule: '09:30 – 13:30',
+        municipality: 'Aznalcázar',
+        shortPlace: 'Aznalcázar',
+        comarca: 'Guadiamar',
+        modality: 'Senderismo/Marcha',
+        icon: 'hike',
+        title: 'Marcha Nórdica y Huerto de Invierno',
+        shortTitle: 'Marcha + Huerto',
+        step1: 'Marcha nórdica regenerativa de 8 km (bastones incluidos) por el Corredor Verde del Guadiamar y pinares de Aznalcázar.',
+        step2: 'Plantación participativa de huerto ecológico de invierno aprendiendo técnicas de agricultura regenerativa y cuidado del agua.',
+        step3: 'Taller de cocina saludable de temporada con verduras recién cosechadas y degustación comunitaria sin plásticos.',
+        purpose: 'Contribuye a la restauración ecológica del Corredor Verde del Guadiamar, educa en soberanía alimentaria y fomenta la participación inclusiva con un formato de media jornada ideal para la conciliación.',
+        level: 'Suave / Adaptado',
+        spots: 11,
+        km: 8,
+        co2: 6.6,
+        price: 42,
+        seeds: 100,
+        hosts: 'Ana Morales (Instructora) · Huerta Viva Guadiamar'
+      },
+      {
+        id: 6,
+        year: 2027,
+        month: 0,
+        day: 10,
+        dateLabel: 'Domingo 10 ene 2027',
+        schedule: '09:00 – 14:00',
+        municipality: 'Constantina',
+        shortPlace: 'Constantina',
+        comarca: 'Sierra Norte',
+        modality: 'Running/Trail',
+        icon: 'trail',
+        title: 'Trail por Castañares y Apicultura Tradicional',
+        shortTitle: 'Trail + Apicultura',
+        step1: 'Trail running consciente de 10 km por los senderos de castañares de Constantina, adaptado en dos grupos de ritmo.',
+        step2: 'Inmersión segura en apicultura tradicional guiada por apicultoras locales, descubriendo el papel vital de las abejas.',
+        step3: 'Taller artesanal de elaboración de hidromiel tradicional y velas moldeadas con cera pura de abeja.',
+        purpose: 'Respalda la apicultura sostenible liderada por mujeres en la Sierra Norte de Sevilla y conciencia sobre la protección de los polinizadores, indispensables para la biodiversidad agrícola provincial.',
+        level: 'Moderado / Activo',
+        spots: 7,
+        km: 10,
+        co2: 8.0,
+        price: 58,
+        seeds: 150,
+        hosts: 'Claudia Gómez (Guía) · Apicultoras de Constantina'
+      },
+      {
+        id: 7,
+        year: 2027,
+        month: 0,
+        day: 16,
+        dateLabel: 'Sábado 16 ene 2027',
+        schedule: '09:30 – 13:45',
+        municipality: 'Puebla del Río / Isla Mayor',
+        shortPlace: 'Puebla del Río',
+        comarca: 'Doñana Sevillano',
+        modality: 'Funcional/Yoga',
+        icon: 'yoga',
+        title: 'Yoga en Pinares y Pan en Horno de Leña',
+        shortTitle: 'Yoga + Pan Leña',
+        step1: 'Sesión de yoga y entrenamiento funcional suave al aire libre entre los pinares del entorno de Doñana sevillano.',
+        step2: 'Recolección de cítricos y frutos frescos de huerta agroecológica respetuosa con los humedales cercanos.',
+        step3: 'Taller tradicional de amasado y horneado de pan artesanal con harinas locales en auténtico horno de leña.',
+        purpose: 'Promueve una agricultura respetuosa con el entorno de Doñana sevillano, combate el estrés urbano mediante bienestar físico consciente y rescata el oficio panadero artesanal de la comarca.',
+        level: 'Todos los niveles',
+        spots: 10,
+        km: 4,
+        co2: 5.5,
+        price: 52,
+        seeds: 130,
+        hosts: 'Paula Díaz (Instructora) · Finca y Horno del Sur'
+      },
+      {
+        id: 8,
+        year: 2027,
+        month: 0,
+        day: 24,
+        dateLabel: 'Domingo 24 ene 2027',
+        schedule: '09:30 – 13:30',
+        municipality: 'Coria del Río',
+        shortPlace: 'Coria del Río',
+        comarca: 'Aljarafe',
+        modality: 'Senderismo/Marcha',
+        icon: 'hike',
+        title: 'Ribera, Granja Ecológica y Repostería Rural',
+        shortTitle: 'Caminata + Granja',
+        step1: 'Caminata activa de 6 km por la ribera y dehesa cercana de Coria del Río disfrutando del paisaje fluvial sevillano.',
+        step2: 'Recolección de huevos camperos recién puestos y verduras ecológicas de temporada en granja familiar.',
+        step3: 'Taller participativo de granola energética artesanal y repostería tradicional andaluza con mujeres rurales.',
+        purpose: 'Dignifica el patrimonio gastronómico transmitido por las mujeres rurales del Aljarafe y ribera, fortaleciendo el comercio de proximidad a pocos minutos de Sevilla capital.',
+        level: 'Suave / Familiar',
+        spots: 12,
+        km: 6,
+        co2: 5.2,
+        price: 46,
+        seeds: 115,
+        hosts: 'Rocío Martín (Guía) · Granja Familiar y Mujeres Rurales'
+      }
+    ];
+
+    const COMARCAS_LIST = [
+      'Todas',
+      'Aljarafe',
+      'Vega del Guadalquivir',
+      'Sierra Norte',
+      'Campiña',
+      'Guadiamar',
+      'Doñana Sevillano'
+    ];
+
+    const MODALITIES_LIST = [
+      'Todas',
+      'Running/Trail',
+      'Senderismo/Marcha',
+      'Bicicleta',
+      'Funcional/Yoga'
+    ];
+
+    const REWARDS_DATA = [
+      {
+        id: 'r1',
+        title: 'Descuento 10 € en tu próxima ruta',
+        cost: 200,
+        desc: 'Aplicable en cualquier fin de semana del calendario en la provincia de Sevilla.',
+        prefix: 'TV10EUR'
+      },
+      {
+        id: 'r2',
+        title: 'Cesta ecológica Km 0 de temporada',
+        cost: 350,
+        desc: 'Recoge una cesta directa de nuestros agricultores sevillanos en tu próxima jornada.',
+        prefix: 'CESTAKM0'
+      },
+      {
+        id: 'r3',
+        title: 'Plantación de árbol autóctono',
+        cost: 450,
+        desc: 'Plantamos un olivo o encina con tu nombre en Sierra Norte con certificado digital.',
+        prefix: 'ARBOLTV'
+      },
+      {
+        id: 'r4',
+        title: 'Invitación 2x1 para traer a una amiga/o',
+        cost: 550,
+        desc: 'Comparte cualquier experiencia Terra Viva con quien elijas sin coste extra.',
+        prefix: 'AMIGA2X1'
+      }
+    ];
+
+    const BADGES_DATA = [
+      { name: 'Manos en la Tierra', desc: '5 cosechas reales' },
+      { name: 'Km 0 Sevilla', desc: '5 fincas locales' },
+      { name: 'Madrugadora Rural', desc: 'Puntual al amanecer' },
+      { name: 'Aliada Mujeres Rurales', desc: '4 talleres con maestras' },
+      { name: 'Deporte Consciente', desc: 'Sin cronómetros' },
+      { name: 'Sin Rastro', desc: '100% residuo cero' }
+    ];
+
+    const PASSPORT_COMARCAS = [
+      { id: 'Aljarafe', label: 'Aljarafe', subtitle: 'Olivar y ribera' },
+      { id: 'Vega del Guadalquivir', label: 'Vega del Guadalquivir', subtitle: 'Cítricos y vega' },
+      { id: 'Sierra Norte', label: 'Sierra Norte', subtitle: 'Dehesa y castañar' },
+      { id: 'Campiña', label: 'Campiña', subtitle: 'Gravel y cereal' },
+      { id: 'Guadiamar', label: 'Guadiamar', subtitle: 'Corredor verde' },
+      { id: 'Doñana Sevillano', label: 'Doñana Sevillano', subtitle: 'Pinares y huerta' }
+    ];
+
+    // ---------------------------------------------------------
+    // 3. APPLICATION STATE (DEMO USER: CLARA MARTÍNEZ - 620 SEEDS)
+    // ---------------------------------------------------------
+    const state = {
+      activeView: 'landing',
+      currentMonthIdx: 0, // 0 = Dic 2026, 1 = Ene 2027
+      filters: {
+        comarca: 'Todas',
+        modality: 'Todas'
+      },
+      currentModalEventId: null,
+      modalQty: 1,
+      user: {
+        name: 'Clara Martínez',
+        seeds: 620,
+        completedRoutes: 5,
+        km: 43,
+        producers: 5,
+        co2: 36.0,
+        visitedComarcas: ['Aljarafe', 'Vega del Guadalquivir', 'Sierra Norte', 'Campiña'],
+        winterChallengeCompleted: false,
+        bookings: [], // { eventId, qty, ... }
+        redeemedRewards: [],
+        pastHistory: [
+          {
+            date: '22 Nov 2026',
+            title: 'Senderismo de Otoño y Recolección de Castañas',
+            comarca: 'Sierra Norte',
+            municipality: 'Constantina',
+            product: 'Crema artesanal de castañas',
+            host: 'Isabel Romero (Finca El Castañar)',
+            seeds: 140
+          },
+          {
+            date: '14 Nov 2026',
+            title: 'Trail del Olivar Temprano y Primer Aceite',
+            comarca: 'Aljarafe',
+            municipality: 'Olivares',
+            product: 'Botella AOVE cosecha temprana',
+            host: 'Lola Benítez (Almazara Familiar)',
+            seeds: 130
+          },
+          {
+            date: '01 Nov 2026',
+            title: 'Bici por la Vega y Huerta de Calabazas',
+            comarca: 'Vega del Guadalquivir',
+            municipality: 'Brenes',
+            product: 'Cabello de ángel tradicional',
+            host: 'Cooperativa Mujeres de la Vega',
+            seeds: 120
+          },
+          {
+            date: '18 Oct 2026',
+            title: 'Running por la Campiña y Vendimia Tardía',
+            comarca: 'Campiña',
+            municipality: 'Utrera',
+            product: 'Mosto natural y uvas pasas',
+            host: 'Bodega Familiar Los Álamos',
+            seeds: 120
+          },
+          {
+            date: '04 Oct 2026',
+            title: 'Caminata entre Molinos y Pan de Masa Madre',
+            comarca: 'Campiña',
+            municipality: 'Alcalá de Guadaíra',
+            product: 'Hogaza tradicional de Alcalá',
+            host: 'Obrador Artesanal Molino Nuevo',
+            seeds: 110
+          }
+        ]
+      }
+    };
+
+    // ---------------------------------------------------------
+    // 4. NAVIGATION & VIEW SWITCHING
+    // ---------------------------------------------------------
+    function navigateToSection(sectionId) {
+      if (state.activeView !== 'landing') {
+        state.activeView = 'landing';
+        document.getElementById('view-passport').classList.add('hidden');
+        document.getElementById('view-landing').classList.remove('hidden');
+      }
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          const y = el.getBoundingClientRect().top + window.pageYOffset - 76;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }, 30);
+    }
+
+    function openPassport() {
+      state.activeView = 'passport';
+      document.getElementById('view-landing').classList.add('hidden');
+      document.getElementById('view-passport').classList.remove('hidden');
+      renderPassport();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      toggleMobileMenu(false);
+    }
+
+    function scrollToRewards() {
+      const el = document.getElementById('rewards-section');
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.pageYOffset - 85;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobile-menu');
+      if (typeof forceState === 'boolean') {
+        menu.classList.toggle('hidden', !forceState);
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 5. VISUAL MONTHLY CALENDAR & FILTERS
+    // ---------------------------------------------------------
+    function selectMonth(idx) {
+      state.currentMonthIdx = Math.max(0, Math.min(MONTHS_CONFIG.length - 1, idx));
+      renderCalendar();
+    }
+
+    function changeMonth(delta) {
+      selectMonth(state.currentMonthIdx + delta);
+    }
+
+    function renderFilters() {
+      const hasActiveFilter = state.filters.comarca !== 'Todas' || state.filters.modality !== 'Todas';
+      document.getElementById('btn-reset-filters').classList.toggle('hidden', !hasActiveFilter);
+
+      document.getElementById('comarca-filters').innerHTML = COMARCAS_LIST.map(c => {
+        const active = state.filters.comarca === c;
+        return `
+          <button onclick="setFilter('comarca', '${c}')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
+            active
+              ? 'bg-olive text-cream shadow-sm'
+              : 'bg-sand/75 text-charcoal/80 hover:bg-sand'
+          }">
+            ${c === 'Todas' ? 'Todas' : c}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('modality-filters').innerHTML = MODALITIES_LIST.map(m => {
+        const active = state.filters.modality === m;
+        return `
+          <button onclick="setFilter('modality', '${m}')" class="px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
+            active
+              ? 'bg-terracotta text-cream shadow-sm'
+              : 'bg-cream border border-olive/15 text-charcoal/80 hover:border-terracotta/50'
+          }">
+            ${m === 'Todas' ? 'Todas' : m}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setFilter(type, value) {
+      state.filters[type] = value;
+      renderFilters();
+      renderCalendar();
+    }
+
+    function resetFilters() {
+      state.filters.comarca = 'Todas';
+      state.filters.modality = 'Todas';
+      renderFilters();
+      renderCalendar();
+    }
+
+    function getSmallEventIcon(iconType) {
+      if (iconType === 'bike') {
+        return `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>`;
+      }
+      if (iconType === 'yoga') {
+        return `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M4 17h16"/><path d="M12 7v6"/><path d="m7 13 5-2 5 2"/></svg>`;
+      }
+      if (iconType === 'hike') {
+        return `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>`;
+      }
+      return `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-9"/><path d="M12 13C12 7.5 16.5 4 21 4c0 5-3.5 9-9 9Z"/><path d="M12 15c0-4.5-3.5-8-8-8 0 4.5 3.5 8 8 8Z"/></svg>`;
+    }
+
+    function matchesFilters(ev) {
+      const matchComarca = state.filters.comarca === 'Todas' || ev.comarca === state.filters.comarca;
+      const matchModality = state.filters.modality === 'Todas' || ev.modality === state.filters.modality;
+      return matchComarca && matchModality;
+    }
+
+    function renderCalendar() {
+      const cfg = MONTHS_CONFIG[state.currentMonthIdx];
+
+      // Update month tabs & nav buttons
+      document.getElementById('btn-prev-month').disabled = state.currentMonthIdx === 0;
+      document.getElementById('btn-next-month').disabled = state.currentMonthIdx === MONTHS_CONFIG.length - 1;
+
+      MONTHS_CONFIG.forEach((m, i) => {
+        const tab = document.getElementById(`tab-month-${i}`);
+        if (i === state.currentMonthIdx) {
+          tab.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-olive text-cream shadow-sm transition-all';
+        } else {
+          tab.className = 'px-4 py-2 rounded-xl text-sm font-bold text-charcoal/75 hover:bg-sand transition-all';
+        }
+      });
+
+      document.getElementById('calendar-month-heading').textContent = cfg.name;
+      document.getElementById('strip-month-label').textContent = cfg.name;
+
+      const monthEvents = EVENTS_DATA.filter(e => e.year === cfg.year && e.month === cfg.month);
+      document.getElementById('calendar-month-count').textContent = `${monthEvents.length} fines de semana`;
+
+      const grid = document.getElementById('calendar-grid');
+      const totalCells = Math.ceil((cfg.startOffset + cfg.daysCount) / 7) * 7;
+      let html = '';
+
+      for (let i = 0; i < totalCells; i++) {
+        const dayNum = i - cfg.startOffset + 1;
+        const isOutOfMonth = dayNum < 1 || dayNum > cfg.daysCount;
+        const isWeekendCol = (i % 7 === 5) || (i % 7 === 6);
+
+        if (isOutOfMonth) {
+          html += `<div class="min-h-[74px] sm:min-h-[118px] bg-sand/30 p-2"></div>`;
+          continue;
+        }
+
+        const ev = monthEvents.find(e => e.day === dayNum);
+
+        if (!ev) {
+          html += `
+            <div class="min-h-[74px] sm:min-h-[118px] p-2 sm:p-3 flex flex-col justify-between ${isWeekendCol ? 'bg-cream/90' : 'bg-white'}">
+              <span class="text-xs sm:text-sm font-semibold text-charcoal/45">${dayNum}</span>
+              <span class="hidden sm:block text-[10px] text-charcoal/25">—</span>
+            </div>
+          `;
+        } else {
+          const booking = state.user.bookings.find(b => b.eventId === ev.id);
+          const isReserved = Boolean(booking);
+          const isMatch = matchesFilters(ev);
+
+          // Highlighted event day styling
+          const cellBg = isReserved
+            ? 'bg-terracotta text-cream ring-2 ring-inset ring-terracotta-dark'
+            : 'bg-olive text-cream ring-2 ring-inset ring-olive-dark';
+
+          const dimClass = isMatch ? 'opacity-100' : 'opacity-30 grayscale-[40%]';
+
+          html += `
+            <button
+              type="button"
+              onclick="openEventModal(${ev.id})"
+              class="calendar-event-day ${cellBg} ${dimClass} min-h-[74px] sm:min-h-[118px] p-2 sm:p-3 text-left flex flex-col justify-between relative cursor-pointer focus:outline-none focus:ring-2 focus:ring-honey"
+              aria-label="${ev.title} el ${ev.dateLabel}"
+            >
+              <!-- Top Row: Day number + Icon / Reserved badge -->
+              <div class="flex items-center justify-between gap-1 w-full">
+                <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full ${isReserved ? 'bg-cream text-terracotta-dark' : 'bg-honey text-charcoal'} font-bold text-xs sm:text-sm flex items-center justify-center shadow-sm">
+                  ${dayNum}
+                </span>
+                <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${isReserved ? 'bg-cream/20 text-cream' : 'bg-cream/15 text-honey'}">
+                  ${isReserved ? '✓ Reservado' : `${ev.spots} plazas`}
+                </span>
+              </div>
+
+              <!-- Middle: Event Municipality & Short Title -->
+              <div class="mt-1.5">
+                <div class="flex items-center gap-1 text-[10px] sm:text-[11px] font-bold ${isReserved ? 'text-honey-soft' : 'text-honey'} leading-tight">
+                  <span class="hidden sm:inline">${getSmallEventIcon(ev.icon)}</span>
+                  <span class="truncate">${ev.shortPlace}</span>
+                </div>
+                <p class="hidden sm:block text-xs font-semibold text-cream leading-snug mt-0.5 line-clamp-2">
+                  ${ev.shortTitle}
+                </p>
+              </div>
+
+              <!-- Bottom Row: Price & CTA hint on desktop, compact dot on mobile -->
+              <div class="mt-1 sm:mt-2 flex items-center justify-between w-full">
+                <span class="text-[10px] sm:text-[11px] font-bold text-cream/90">${ev.price} €</span>
+                <span class="hidden md:inline text-[10px] font-semibold text-cream/80 underline">Ver ficha →</span>
+              </div>
+            </button>
+          `;
+        }
+      }
+
+      grid.innerHTML = html;
+
+      // Render Quick Strip below calendar
+      const strip = document.getElementById('month-events-strip');
+      strip.innerHTML = monthEvents.map(ev => {
+        const isReserved = state.user.bookings.some(b => b.eventId === ev.id);
+        const isMatch = matchesFilters(ev);
+        return `
+          <button onclick="openEventModal(${ev.id})" class="text-left rounded-2xl p-4 border transition-all flex flex-col justify-between ${
+            isReserved
+              ? 'bg-terracotta-soft/70 border-terracotta/40'
+              : 'bg-white border-olive/15 hover:border-olive'
+          } ${isMatch ? 'opacity-100 shadow-card' : 'opacity-40'}">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-[11px] font-bold mb-1.5">
+                <span class="${isReserved ? 'text-terracotta-dark' : 'text-olive'} uppercase">${ev.dateLabel}</span>
+                <span class="px-2 py-0.5 rounded-full ${isReserved ? 'bg-terracotta text-cream' : 'bg-honey-soft text-charcoal'}">
+                  ${isReserved ? '✓ Reservado' : `+${ev.seeds} sem.`}
+                </span>
+              </div>
+              <p class="font-serif font-bold text-sm text-charcoal leading-snug">${ev.title}</p>
+              <p class="text-xs text-charcoal/65 mt-1">${ev.municipality} · ${ev.comarca}</p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-sand flex items-center justify-between text-xs">
+              <span class="font-serif font-bold text-base text-olive">${ev.price} €</span>
+              <span class="font-semibold text-terracotta">${isReserved ? 'Ver reserva →' : 'Inscribirme →'}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 6. EVENT MODAL, SPOT SELECTOR (1-4) & BOOKING LOGIC
+    // ---------------------------------------------------------
+    function openEventModal(eventId) {
+      const ev = EVENTS_DATA.find(e => e.id === eventId);
+      if (!ev) return;
+
+      state.currentModalEventId = eventId;
+      state.modalQty = 1;
+
+      const booking = state.user.bookings.find(b => b.eventId === ev.id);
+      const isReserved = Boolean(booking);
+
+      document.getElementById('modal-date').textContent = ev.dateLabel;
+      document.getElementById('modal-comarca').textContent = ev.comarca;
+      document.getElementById('modal-seeds').textContent = `+${ev.seeds} Semillas`;
+      document.getElementById('modal-title').textContent = ev.title;
+      document.getElementById('modal-location').textContent = `${ev.municipality} · Provincia de Sevilla`;
+      document.getElementById('modal-schedule').textContent = ev.schedule;
+      document.getElementById('modal-level').textContent = ev.level;
+      document.getElementById('modal-spots').textContent = ev.spots > 0 ? `${ev.spots} plazas disponibles` : 'Completo';
+      document.getElementById('modal-hosts').textContent = ev.hosts;
+
+      document.getElementById('modal-step1').textContent = ev.step1;
+      document.getElementById('modal-step2').textContent = ev.step2;
+      document.getElementById('modal-step3').textContent = ev.step3;
+      document.getElementById('modal-purpose').textContent = ev.purpose;
+
+      const qtyWrapper = document.getElementById('modal-qty-wrapper');
+      const bookBtn = document.getElementById('modal-book-btn');
+
+      if (isReserved) {
+        qtyWrapper.classList.add('hidden');
+        document.getElementById('modal-total-price').textContent = `Reservado (${booking.qty} ${booking.qty === 1 ? 'plaza' : 'plazas'})`;
+        bookBtn.textContent = '✓ Ya inscrito/a — Ver en Pasaporte Terra Viva';
+        bookBtn.className = 'w-full sm:w-auto px-6 py-3 rounded-full bg-olive hover:bg-olive-dark text-cream font-semibold text-sm shadow-md transition-all active:scale-95';
+      } else {
+        qtyWrapper.classList.remove('hidden');
+        updateModalPriceAndQty();
+        bookBtn.textContent = 'Inscribirme a esta experiencia';
+        bookBtn.className = 'w-full sm:w-auto px-6 py-3 rounded-full bg-terracotta hover:bg-terracotta-dark text-cream font-semibold text-sm shadow-md transition-all active:scale-95';
+      }
+
+      document.getElementById('event-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function changeModalQty(delta) {
+      const ev = EVENTS_DATA.find(e => e.id === state.currentModalEventId);
+      if (!ev) return;
+      const maxAllowed = Math.min(4, Math.max(1, ev.spots));
+      state.modalQty = Math.max(1, Math.min(maxAllowed, state.modalQty + delta));
+      updateModalPriceAndQty();
+    }
+
+    function updateModalPriceAndQty() {
+      const ev = EVENTS_DATA.find(e => e.id === state.currentModalEventId);
+      if (!ev) return;
+      document.getElementById('modal-qty-value').textContent = state.modalQty;
+      document.getElementById('modal-total-price').textContent = `${ev.price * state.modalQty} €`;
+    }
+
+    function closeEventModal() {
+      document.getElementById('event-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function bookCurrentEvent() {
+      const ev = EVENTS_DATA.find(e => e.id === state.currentModalEventId);
+      if (!ev) return;
+
+      const existing = state.user.bookings.find(b => b.eventId === ev.id);
+      if (existing) {
+        closeEventModal();
+        openPassport();
+        return;
+      }
+
+      const qty = state.modalQty;
+      if (ev.spots < qty) {
+        showToast('Sin plazas suficientes', 'Reduce el número de plazas para completar la inscripción.', false);
+        return;
+      }
+
+      // Update event spots
+      ev.spots -= qty;
+
+      // Save demo booking
+      state.user.bookings.unshift({
+        eventId: ev.id,
+        qty,
+        date: ev.dateLabel,
+        title: ev.title,
+        comarca: ev.comarca,
+        municipality: ev.municipality,
+        product: ev.shortTitle,
+        host: ev.hosts,
+        seeds: ev.seeds,
+        totalPaid: ev.price * qty
+      });
+
+      // Update Passport stats live
+      state.user.seeds += ev.seeds;
+      state.user.completedRoutes += 1;
+      state.user.km += ev.km;
+      state.user.producers += 1;
+      state.user.co2 = +(state.user.co2 + ev.co2).toFixed(1);
+
+      let bonusMsg = '';
+
+      // Unlock comarca stamp if new
+      if (!state.user.visitedComarcas.includes(ev.comarca)) {
+        state.user.visitedComarcas.push(ev.comarca);
+        bonusMsg += ` ¡Sello desbloqueado: ${ev.comarca}!`;
+        if (!state.user.winterChallengeCompleted) {
+          state.user.winterChallengeCompleted = true;
+          state.user.seeds += 100;
+          bonusMsg += ' ¡Reto de Invierno superado (+100 semillas extra)!';
+        }
+      }
+
+      updateHeaderSeedBadge();
+      renderCalendar();
+      closeEventModal();
+
+      showToast(
+        `¡Inscripción confirmada (${qty} ${qty === 1 ? 'plaza' : 'plazas'})!`,
+        `Día marcado en tu calendario (${ev.municipality}) y +${ev.seeds} Semillas añadidas a tu Pasaporte.${bonusMsg}`,
+        true
+      );
+    }
+
+    // ---------------------------------------------------------
+    // 7. PASAPORTE TERRA VIVA RENDERING & REWARDS
+    // ---------------------------------------------------------
+    function updateHeaderSeedBadge() {
+      document.getElementById('nav-seed-badge').textContent = state.user.seeds;
+    }
+
+    function renderPassport() {
+      const u = state.user;
+      updateHeaderSeedBadge();
+
+      document.getElementById('passport-seeds-count').textContent = u.seeds;
+      document.getElementById('rewards-seeds-inline').textContent = u.seeds;
+
+      // Level logic: 800 seeds -> Guardiana del Territorio
+      const nextTarget = 800;
+      const isGuardian = u.seeds >= nextTarget;
+      const pct = Math.min(100, Math.round((u.seeds / nextTarget) * 100));
+      document.getElementById('passport-progress-bar').style.width = `${pct}%`;
+      document.getElementById('progress-label-right').textContent = `${u.seeds} / ${nextTarget} semillas`;
+
+      if (isGuardian) {
+        document.getElementById('passport-level-badge').textContent = 'Guardiana del Territorio · Nivel 4';
+        document.getElementById('progress-label-left').textContent = '¡Nivel máximo alcanzado!';
+      } else {
+        document.getElementById('passport-level-badge').textContent = 'Sembradora Activa · Nivel 3';
+        document.getElementById('progress-label-left').textContent = 'Siguiente nivel: Guardiana del Territorio';
+      }
+
+      // KPIs
+      document.getElementById('kpi-routes').textContent = u.completedRoutes;
+      document.getElementById('kpi-km').textContent = `${u.km} km`;
+      document.getElementById('kpi-producers').textContent = `${u.producers} fincas`;
+      document.getElementById('kpi-co2').textContent = `${u.co2.toFixed(1).replace('.', ',')} kg`;
+
+      // Winter Challenge
+      if (u.winterChallengeCompleted) {
+        document.getElementById('challenge-fraction').textContent = '1 / 1';
+        document.getElementById('challenge-bar').style.width = '100%';
+        document.getElementById('challenge-subtitle').innerHTML = '¡Reto superado! Ya hemos sumado tus <strong>+100 Semillas extra</strong> por descubrir una nueva comarca sevillana.';
+      } else {
+        document.getElementById('challenge-fraction').textContent = '0 / 1';
+        document.getElementById('challenge-bar').style.width = '15%';
+      }
+
+      // Comarca Stamps
+      document.getElementById('stamps-counter').textContent = `${u.visitedComarcas.length} / 6`;
+      document.getElementById('stamps-grid').innerHTML = PASSPORT_COMARCAS.map(c => {
+        const unlocked = u.visitedComarcas.includes(c.id);
+        return `
+          <div class="stamp-badge rounded-2xl p-4 border-2 flex flex-col items-center text-center ${
+            unlocked
+              ? 'border-olive/40 bg-olive-soft/55 text-olive'
+              : 'border-charcoal/15 bg-sand/40 text-charcoal/40 grayscale'
+          }">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center mb-2 ${
+              unlocked ? 'bg-olive text-honey shadow-sm' : 'bg-charcoal/10 text-charcoal/35'
+            }">
+              ${unlocked
+                ? `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`
+                : `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`
+              }
+            </div>
+            <p class="font-serif font-bold text-sm leading-tight">${c.label}</p>
+            <p class="text-[11px] mt-0.5 opacity-80">${c.subtitle}</p>
+            <span class="mt-2 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
+              unlocked ? 'bg-white text-olive' : 'bg-charcoal/10 text-charcoal/50'
+            }">
+              ${unlocked ? 'Desbloqueado' : 'Pendiente'}
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      // Olive Tree growth phases (based on seeds)
+      let phase = 4;
+      let phaseTitle = 'Fruto en Maduración';
+      if (u.seeds >= 800) { phase = 5; phaseTitle = 'Olivo en Cosecha Plena (¡Listo!)'; }
+      else if (u.seeds < 350) { phase = 2; phaseTitle = 'Brote Consolidado'; }
+      else if (u.seeds < 550) { phase = 3; phaseTitle = 'Olivo en Floración'; }
+
+      document.getElementById('olive-phase-badge').textContent = `Fase ${phase} de 5`;
+      document.getElementById('olive-phase-title').textContent = `Estado actual: ${phaseTitle}`;
+      const missingForMax = Math.max(0, 800 - u.seeds);
+      document.getElementById('olive-status-text').innerHTML = missingForMax === 0
+        ? `¡Tu olivo ha alcanzado la <strong class="text-olive">Fase 5</strong>! Ya tienes reservada tu placa en Cazalla de la Sierra y tu botella de AOVE de la cosecha.`
+        : `Te faltan <strong class="text-olive">${missingForMax} semillas</strong> para alcanzar las 800 semillas (Fase 5) y recibir la botella de AOVE de tu olivo adoptado en Cazalla de la Sierra.`;
+
+      document.getElementById('olive-steps').innerHTML = [1, 2, 3, 4, 5].map(step => `
+        <div class="h-2 rounded-full ${step <= phase ? 'bg-olive' : 'bg-olive/15'}"></div>
+      `).join('');
+
+      // Badges
+      document.getElementById('badges-grid').innerHTML = BADGES_DATA.map(b => `
+        <div class="rounded-2xl p-4 bg-cream border border-sand text-center flex flex-col items-center">
+          <div class="w-11 h-11 rounded-full bg-honey-soft text-terracotta flex items-center justify-center mb-2.5 border border-honey/40">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+            </svg>
+          </div>
+          <p class="font-semibold text-xs text-charcoal leading-tight">${b.name}</p>
+          <p class="text-[11px] text-charcoal/60 mt-1">${b.desc}</p>
+        </div>
+      `).join('');
+
+      // Rewards Catalog
+      document.getElementById('rewards-grid').innerHTML = REWARDS_DATA.map(r => {
+        const canAfford = u.seeds >= r.cost;
+        return `
+          <div class="rounded-2xl p-5 border ${canAfford ? 'border-olive/20 bg-cream/65' : 'border-sand bg-sand/30'} flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold ${
+                canAfford ? 'bg-honey text-charcoal' : 'bg-charcoal/10 text-charcoal/55'
+              }">${r.cost} semillas</span>
+              <h3 class="font-serif text-base font-bold text-olive mt-3 leading-snug">${r.title}</h3>
+              <p class="text-xs text-charcoal/75 mt-1.5 leading-relaxed">${r.desc}</p>
+            </div>
+            <button onclick="redeemReward('${r.id}')" ${canAfford ? '' : 'disabled'} class="mt-4 w-full py-2.5 rounded-xl text-xs font-semibold transition-all ${
+              canAfford
+                ? 'bg-olive hover:bg-olive-dark text-cream active:scale-95 cursor-pointer'
+                : 'bg-charcoal/10 text-charcoal/45 cursor-not-allowed'
+            }">
+              ${canAfford ? 'Canjear recompensa' : `Te faltan ${r.cost - u.seeds} semillas`}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      // Redeemed Coupons
+      const couponsBox = document.getElementById('redeemed-coupons-box');
+      if (u.redeemedRewards.length > 0) {
+        couponsBox.classList.remove('hidden');
+        document.getElementById('redeemed-coupons-list').innerHTML = u.redeemedRewards.map(c => `
+          <div class="rounded-2xl p-3.5 bg-olive-soft/75 border border-olive/20 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold text-olive">${c.title}</p>
+              <p class="text-[11px] text-charcoal/70 mt-0.5">Código demo: <strong class="font-mono text-charcoal">${c.code}</strong></p>
+            </div>
+            <button onclick="copyCoupon('${c.code}')" class="px-2.5 py-1.5 rounded-lg bg-white text-olive text-[11px] font-bold border border-olive/15 hover:bg-olive hover:text-cream transition-colors shrink-0">
+              Copiar
+            </button>
+          </div>
+        `).join('');
+      } else {
+        couponsBox.classList.add('hidden');
+      }
+
+      // Demo Bookings
+      const demoWrap = document.getElementById('demo-bookings-wrapper');
+      if (u.bookings.length > 0) {
+        demoWrap.classList.remove('hidden');
+        document.getElementById('demo-bookings-list').innerHTML = u.bookings.map(b => `
+          <div class="rounded-2xl p-4 bg-terracotta-soft/55 border border-terracotta/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                <span class="px-2 py-0.5 rounded-full bg-terracotta text-cream">Reservado (${b.qty} ${b.qty === 1 ? 'plaza' : 'plazas'})</span>
+                <span class="text-terracotta-dark">${b.date}</span>
+                <span class="text-charcoal/65">· ${b.municipality} (${b.comarca})</span>
+              </div>
+              <p class="font-serif font-bold text-base text-charcoal mt-1">${b.title}</p>
+              <p class="text-xs text-charcoal/75 mt-0.5">${b.host} · Total demo: ${b.totalPaid} €</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-full bg-honey text-charcoal text-xs font-bold self-start sm:self-center shrink-0">+${b.seeds} semillas</span>
+          </div>
+        `).join('');
+      } else {
+        demoWrap.classList.add('hidden');
+      }
+
+      // Past History
+      document.getElementById('past-history-list').innerHTML = u.pastHistory.map(h => `
+        <div class="rounded-2xl p-4 bg-cream/70 border border-sand flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+              <span class="text-olive">${h.date}</span>
+              <span class="px-2 py-0.5 rounded-full bg-olive-soft text-olive">${h.comarca}</span>
+              <span class="text-charcoal/60">${h.municipality}</span>
+            </div>
+            <p class="font-serif font-bold text-base text-charcoal mt-1">${h.title}</p>
+            <p class="text-xs text-charcoal/75 mt-0.5">Elaborado: <strong>${h.product}</strong> · Anfitrión/a: ${h.host}</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-white border border-sand text-olive text-xs font-bold self-start sm:self-center shrink-0">+${h.seeds} semillas</span>
+        </div>
+      `).join('');
+    }
+
+    function redeemReward(rewardId) {
+      const reward = REWARDS_DATA.find(r => r.id === rewardId);
+      if (!reward || state.user.seeds < reward.cost) return;
+
+      state.user.seeds -= reward.cost;
+      const code = `${reward.prefix}-${Math.floor(1000 + Math.random() * 9000)}`;
+      state.user.redeemedRewards.unshift({
+        id: reward.id,
+        title: reward.title,
+        code
+      });
+
+      renderPassport();
+      showToast(
+        '¡Recompensa canjeada!',
+        `Tu código demo es ${code}. Se han descontado ${reward.cost} semillas de tu saldo.`,
+        false
+      );
+    }
+
+    function copyCoupon(code) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = code;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('Código copiado', `El cupón ${code} está listo para pegar.`, false);
+      } catch (e) {
+        showToast('Código disponible', `Usa el cupón ${code} en tu próxima reserva.`, false);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 8. CUSTOM TOAST NOTIFICATIONS
+    // ---------------------------------------------------------
+    function showToast(title, message, showPassportAction) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto bg-olive-dark text-cream rounded-2xl p-4 shadow-2xl border border-honey/40 animate-modal';
+      toast.innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="font-serif font-bold text-sm text-honey">${title}</p>
+            <p class="text-xs text-cream/90 mt-1 leading-relaxed">${message}</p>
+            ${showPassportAction ? `
+              <button onclick="openPassport(); this.closest('.pointer-events-auto').remove();" class="mt-2.5 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-honey text-charcoal text-xs font-bold hover:bg-amber-400 transition-colors">
+                Ver mi Pasaporte Terra Viva →
+              </button>
+            ` : ''}
+          </div>
+          <button onclick="this.closest('.pointer-events-auto').remove()" class="text-cream/60 hover:text-cream p-1">✕</button>
+        </div>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        if (toast.parentNode) toast.remove();
+      }, 6500);
+    }
+
+    // Close modal on outside click or Escape key
+    document.getElementById('event-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'event-modal') closeEventModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeEventModal();
+    });
+
+    // ---------------------------------------------------------
+    // 9. INITIALIZATION
+    // ---------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFilters();
+      renderCalendar();
+      updateHeaderSeedBadge();
+    });
+  </script>
+</body>
+</html>
